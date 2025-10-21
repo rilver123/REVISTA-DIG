@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revista Digital - U.E. Juana Azurduy de Padilla</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>REVISTA DIGITAL</h1>
+            <p class="subtitle">Unidad Educativa Juana Azurduy de Padilla</p>
+            <div class="header-glow"></div>
+        </header>
+
+        <nav>
+            <button class="nav-btn active" data-section="inicio">INICIO</button>
+            <button class="nav-btn" data-section="noticias">NOTICIAS</button>
+            <button class="nav-btn" data-section="actividades">ACTIVIDADES</button>
+            <button class="nav-btn" data-section="deportes">DEPORTES</button>
+            <button class="nav-btn" data-section="cultura">CULTURA</button>
+            <button class="nav-btn" data-section="admin">ADMINISTRAR</button>
+        </nav>
+
+        <div class="content">
+            <!-- Sección Inicio -->
+            <section id="inicio" class="section active">
+                <h2>BIENVENIDOS</h2>
+                <p class="intro-text">Espacio dedicado a compartir las noticias, eventos y logros de nuestra unidad educativa.</p>
+                
+                <h3 class="section-title">ARTÍCULOS PUBLICADOS RECIENTEMENTE</h3>
+                <div id="inicio-grid" class="article-grid"></div>
+            </section>
+
+            <!-- Sección Noticias -->
+            <section id="noticias" class="section">
+                <h2>NOTICIAS ESCOLARES</h2>
+                <div id="noticias-grid" class="article-grid"></div>
+            </section>
+
+            <!-- Sección Actividades -->
+            <section id="actividades" class="section">
+                <h2>ACTIVIDADES ACADÉMICAS</h2>
+                <div id="actividades-grid" class="article-grid"></div>
+            </section>
+
+            <!-- Sección Deportes -->
+            <section id="deportes" class="section">
+                <h2>DEPORTES Y COMPETENCIAS</h2>
+                <div id="deportes-grid" class="article-grid"></div>
+            </section>
+
+            <!-- Sección Cultura -->
+            <section id="cultura" class="section">
+                <h2>ARTE Y CULTURA</h2>
+                <div id="cultura-grid" class="article-grid"></div>
+            </section>
+
+            <!-- Sección Admin -->
+            <section id="admin" class="section">
+                <h2>AGREGAR NUEVA PUBLICACIÓN</h2>
+                
+                <form id="article-form" class="admin-form">
+                    <div class="form-group">
+                        <label for="categoria">Categoría:</label>
+                        <select id="categoria" required>
+                            <option value="">Seleccionar categoría</option>
+                            <option value="noticias">Noticias</option>
+                            <option value="actividades">Actividades</option>
+                            <option value="deportes">Deportes</option>
+                            <option value="cultura">Cultura</option>
+                        </select>
+                    </div>
+
+                    <!-- Campo Título modificado -->
+                    <div class="form-group">
+                        <label for="titulo">Título:</label>
+                        <input 
+                            type="text" 
+                            id="titulo" 
+                            required 
+                            placeholder="Título de la publicación"
+                            oninput="this.value = this.value.replace(/[^a-zA-Z0-9\sáéíóúÁÉÍÓÚñÑ]/g, '')"
+                        >
+                    </div>
+
+                    <!-- Campo Autor modificado -->
+                    <div class="form-group">
+                        <label for="autor">Autor:</label>
+                        <input 
+                            type="text" 
+                            id="autor" 
+                            required 
+                            placeholder="Nombre del autor"
+                            oninput="this.value = this.value.replace(/[^a-zA-Z\sáéíóúÁÉÍÓÚñÑ]/g, '')"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contenido">Contenido:</label>
+                        <textarea id="contenido" rows="8" required placeholder="Escribe el contenido de la publicación..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="imagen">URL de Imagen (opcional):</label>
+                        <input type="url" id="imagen" placeholder="https://ejemplo.com/imagen.jpg">
+                    </div>
+
+                    <button type="submit" class="btn-submit">PUBLICAR ARTÍCULO</button>
+                </form>
+
+                <div class="admin-articles">
+                    <h3>ARTÍCULOS PUBLICADOS</h3>
+                    <div id="admin-list"></div>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 Unidad Educativa Juana Azurduy de Padilla</p>
+        </footer>
+    </div>
+
+    <!-- Notificación personalizada -->
+    <div id="custom-notification" class="notification">
+        <div class="notification-content">
+            <span class="notification-icon"></span>
+            <span class="notification-message"></span>
+        </div>
+    </div>
+
+    <!-- Modal de confirmación personalizado -->
+    <div id="custom-confirm" class="custom-modal">
+        <div class="custom-modal-content">
+            <h3 class="custom-modal-title">Esta página dice</h3>
+            <p class="custom-modal-message"></p>
+            <div class="custom-modal-buttons">
+                <button class="btn-cancel">Cancelar</button>
+                <button class="btn-accept">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
